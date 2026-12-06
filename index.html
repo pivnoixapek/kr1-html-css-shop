@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">
+  ↑
+</button>
 <body>
   
   <header>
@@ -99,6 +102,39 @@
         БЭМ-структура и адаптивная версия сайта.
       </p>
     </aside>
+    <section class="faq section" id="faq">
+    <h2>Часто задаваемые вопросы</h2>
+
+    <details class="faq__item">
+      <summary class="faq__question">Как оформить заказ?</summary>
+      <p class="faq__answer">
+        Выберите товар в каталоге, нажмите кнопку «Заказать»
+        и заполните форму заявки.
+      </p>
+    </details>
+
+    <details class="faq__item">
+      <summary class="faq__question">Можно ли заказать несколько товаров?</summary>
+      <p class="faq__answer">
+        Да, для каждого товара можно оформить отдельную заявку.
+      </p>
+    </details>
+
+    <details class="faq__item">
+      <summary class="faq__question">Как узнать стоимость товара?</summary>
+      <p class="faq__answer">
+        Стоимость каждого товара указана в его карточке в каталоге.
+      </p>
+    </details>
+
+    <details class="faq__item">
+      <summary class="faq__question">Как связаться с магазином?</summary>
+      <p class="faq__answer">
+        Перейдите на страницу «Контакты» и воспользуйтесь указанной
+        контактной информацией.
+      </p>
+    </details>
+  </section>
   </main>
 
 
@@ -108,6 +144,14 @@
   </footer>
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+  <button
+    class="order-dialog__close"
+    id="close-order-dialog"
+    type="button"
+    aria-label="Закрыть окно"
+  >
+    &times;
+  </button>
 
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
       <input id="selected-product" name="selected-product" type="hidden">
@@ -194,9 +238,6 @@
       </div>
 
       <div class="order-form__actions">
-        <button class="button button--secondary" type="button" id="close-order-dialog">
-          Закрыть
-        </button>
         <button class="button button--primary" type="submit">
           Отправить заявку
         </button>
@@ -207,5 +248,8 @@
   <p class="success-message" id="success-message" hidden>
   Форма успешно отправлена!
   </p>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">
+  ↑
+  </button>
 </body>
 </html>

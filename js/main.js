@@ -1,74 +1,128 @@
-// Получаем модальное окно по id.
+// Элементы модального окна и формы.
 const orderDialog = document.getElementById('order-dialog');
-
-// Получаем все кнопки заказа в карточках товаров.
-const orderButtons = document.querySelectorAll('.product-card__button');
-
-// Получаем кнопку закрытия модального окна.
-const closeDialogButton = document.getElementById('close-order-dialog');
-
-// Получаем скрытое поле, в которое будет записан выбранный товар.
-const selectedProductInput = document.getElementById('selected-product');
-
-// Перебираем все кнопки «Заказать».
-orderButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    // Получаем название товара из data-атрибута.
-    const productName = button.dataset.product;
-
-    // Записываем название товара в скрытое поле формы.
-    selectedProductInput.value = productName;
-
-    // Открываем модальное окно.
-    orderDialog.showModal();
-  });
-});
-
-// Закрываем модальное окно по кнопке «Закрыть».
-closeDialogButton.addEventListener('click', () => {
-  orderDialog.close();
-});
-
-// Получаем форму заявки.
 const orderForm = document.getElementById('order-form');
-
-// Получаем сообщение об успешной отправке.
+const closeDialogButton = document.getElementById('close-order-dialog');
+const selectedProductInput = document.getElementById('selected-product');
 const successMessage = document.getElementById('success-message');
 
-// Обрабатываем отправку формы.
-orderForm.addEventListener('submit', (event) => {
-  // Отменяем стандартную отправку формы,
-  // потому что backend пока не подключён.
-  event.preventDefault();
+// Кнопки заказа.
+const orderButtons = document.querySelectorAll('.product-card__button');
 
-  // Сбрасываем предыдущие признаки ошибок.
-  const formElements = Array.from(orderForm.elements);
+orderButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const productName = button.dataset.product;
 
-  formElements.forEach((element) => {
-    if (element.willValidate) {
-      element.removeAttribute('aria-invalid');
+    if (orderDialog && selectedProductInput) {
+      selectedProductInput.value = productName;
+      orderDialog.showModal();
+    } else {
+      window.location.href =
+        `order.html?product=${encodeURIComponent(productName)}`;
     }
   });
-
-  // Проверяем встроенные HTML-ограничения формы.
-  if (!orderForm.checkValidity()) {
-    formElements.forEach((element) => {
-      if (element.willValidate && !element.checkValidity()) {
-        element.setAttribute('aria-invalid', 'true');
-      }
-    });
-
-    // Показываем стандартные сообщения браузера.
-    orderForm.reportValidity();
-    return;
-  }
-
-  // Показываем сообщение об успешной отправке.
-  successMessage.hidden = false;
-
-  // Очищаем форму.
-  orderForm.reset();
-
-  // Закрываем модальное окно.
-  orderDialog.close();
 });
+
+// Закрытие модального окна.
+if (closeDialogButton && orderDialog) {
+  closeDialogButton.addEventListener('click', () => {
+    orderDialog.close();
+  });
+}
+
+// Закрытие модального окна при нажатии на затемнённый фон.
+if (orderDialog) {
+  orderDialog.addEventListener('click', (event) => {
+    if (event.target === orderDialog) {
+      orderDialog.close();
+    }
+  });
+}
+
+// Отправка формы.
+if (orderForm) {
+  orderForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!orderForm.checkValidity()) {
+      orderForm.reportValidity();
+      return;
+    }
+
+    if (successMessage) {
+      successMessage.hidden = false;
+    }
+
+    orderForm.reset();
+
+    if (orderDialog && orderDialog.open) {
+      orderDialog.close();
+    }
+  });
+}
+
+// Фильтрация товаров в каталоге.
+const catalogFilters = document.querySelector('.filters-form');
+const catalogProducts = document.querySelectorAll(
+  '.products-grid .product-card'
+);
+
+if (catalogFilters && catalogProducts.length > 0) {
+  catalogFilters.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(catalogFilters);
+
+    const selectedCategories = formData.getAll('category');
+    const minValue = formData.get('price-from');
+    const maxValue = formData.get('price-to');
+
+    const minPrice = minValue === '' ? 0 : Number(minValue);
+    const maxPrice = maxValue === '' ? Infinity : Number(maxValue);
+
+    catalogProducts.forEach((product) => {
+      const category = product.dataset.category;
+      const price = Number(product.dataset.price);
+
+      const categoryMatches =
+        selectedCategories.length === 0 ||
+        selectedCategories.includes('all') ||
+        selectedCategories.includes(category);
+
+      const priceMatches =
+        price >= minPrice && price <= maxPrice;
+
+      product.hidden = !(categoryMatches && priceMatches);
+    });
+  });
+}
+
+// Получаем выбранный товар из адресной строки.
+const productChoice = document.getElementById('product-choice');
+
+if (productChoice) {
+  const params = new URLSearchParams(window.location.search);
+  const selectedProduct = params.get('product');
+
+  if (selectedProduct) {
+    productChoice.value = selectedProduct;
+  }
+}
+
+// Кнопка возврата наверх.
+const backToTopButton = document.getElementById('back-to-top');
+
+if (backToTopButton) {
+  window.addEventListener('scroll', () => {
+    backToTopButton.classList.toggle(
+      'is-visible',
+      window.scrollY > 300
+    );
+  });
+
+  backToTopButton.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+}
