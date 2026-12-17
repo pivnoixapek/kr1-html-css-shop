@@ -813,3 +813,231 @@ a:focus-visible {
 .order-dialog__close:hover {
   color: #000;
 }
+/* Каталог: фиксируем фильтр под шапкой, сохраняя прокрутку товаров. */
+:root {
+  --header-height: 120px;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  padding-top: var(--header-height);
+}
+
+.catalog-layout {
+  align-items: start;
+  grid-template-columns: 252px minmax(0, 1fr);
+}
+
+.catalog-filters {
+  position: sticky;
+  top: calc(var(--header-height) + 12px);
+  align-self: start;
+  max-height: calc(100dvh - var(--header-height) - 24px);
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.catalog-filters__panel > summary {
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.catalog-filters__panel[open] > summary {
+  margin-bottom: var(--space-md);
+}
+
+.catalog-products {
+  min-width: 0;
+}
+
+.catalog-products h2 {
+  margin-top: 0;
+}
+
+#catalog-count {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.products-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.product-card__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.product-card__actions .button {
+  margin: 0;
+  align-self: stretch;
+  padding: 8px 10px;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.button--primary:hover {
+  color: var(--color-white);
+}
+
+.product-card__rating,
+.review-card__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.rating-stars {
+  color: #a76600;
+  font-size: 19px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.product-detail__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.product-detail__info p,
+.product-detail__info h2 {
+  margin: 0;
+}
+
+.product-detail__info .product-card__price {
+  font-size: 24px;
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+#product-reviews {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reviews__note {
+  color: var(--color-muted);
+}
+
+.review-card {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.review-card__author {
+  margin: 0 0 var(--space-xs);
+  font-size: 17px;
+}
+
+.review-card__product {
+  color: var(--color-muted);
+  margin: 0 0 var(--space-sm);
+  font-size: 14px;
+}
+
+.review-card__text {
+  margin: var(--space-sm) 0 0;
+}
+
+@media (max-width: 1060px) {
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  header {
+    position: static;
+  }
+
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  body {
+    padding-top: 0;
+  }
+
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "filters" "products";
+  }
+
+  .catalog-filters {
+    top: 8px;
+    max-height: 55dvh;
+  }
+
+  .products-grid,
+  .reviews__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  main {
+    padding: var(--space-md);
+  }
+
+  .products-grid,
+  .catalog-products .products-grid,
+  .reviews__grid,
+  #product-reviews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rating-stars--half {
+  background: linear-gradient(90deg, #a76600 90%, #d2d2d2 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

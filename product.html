@@ -7,11 +7,9 @@
   <meta name="description" content="Описание товара интернет-магазина ShopProject.">
   <title>Карточка товара — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">
-  ↑
-</button>
 <body>
 
   <header>
@@ -35,54 +33,39 @@
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span><a href="catalog.html">Каталог</a></span>
-      <span class="breadcrumbs__current">Товар 1</span>
+      <span class="breadcrumbs__current" id="product-crumb">Беспроводная мышь</span>
     </nav>
 
-    <section class="section">
-      <h1>Товар 1</h1>
-
-      <article class="product-card product-card--featured">
-        <h2 class="product-card__title">Описание товара</h2>
-
-        <p class="product-card__description">
-          Это учебный товар интернет-магазина ShopProject.
-          Здесь размещается подробная информация о его назначении,
-          особенностях и преимуществах.
-        </p>
-
-        <p class="product-card__price">Цена: 990 руб.</p>
-
-        <a class="button button--primary" href="order.html">
-          Оформить заказ
-        </a>
+    <section class="section" id="product-details">
+      <h1 id="product-name">Беспроводная мышь</h1>
+      <article class="product-detail">
+        <img class="product-detail__image" id="product-image" src="images/products/mouse.webp" alt="Беспроводная мышь" width="512" height="512">
+        <div class="product-detail__info">
+          <h2>Описание товара</h2>
+          <p id="product-description">Удобная симметричная форма и беспроводное подключение позволяют работать без лишних проводов.</p>
+          <p id="product-rating" class="product-card__rating">4,5/5</p>
+          <p class="product-card__price" id="product-price">Цена: 990 руб.</p>
+          <div class="product-card__actions">
+            <a class="button button--secondary" href="catalog.html">В каталог</a>
+            <a class="button button--primary" id="product-order" href="order.html?product=Беспроводная мышь">Заказать</a>
+          </div>
+        </div>
       </article>
     </section>
 
     <section class="section">
       <h2>Характеристики товара</h2>
-
       <table class="product-table">
-        <tr>
-          <th>Характеристика</th>
-          <th>Значение</th>
-        </tr>
-        <tr>
-          <td>Название</td>
-          <td>Товар 1</td>
-        </tr>
-        <tr>
-          <td>Категория</td>
-          <td>Популярные товары</td>
-        </tr>
-        <tr>
-          <td>Стоимость</td>
-          <td>990 руб.</td>
-        </tr>
-        <tr>
-          <td>Наличие</td>
-          <td>В наличии</td>
-        </tr>
+        <thead><tr><th>Характеристика</th><th>Значение</th></tr></thead>
+        <tbody id="product-specs"></tbody>
       </table>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <h2>Отзывы о товаре</h2>
+      <p class="reviews__note">Примеры отзывов для учебного магазина.</p>
+      <div class="reviews__grid" id="product-reviews">
+      </div>
     </section>
 
     <aside class="aside-info">
@@ -99,5 +82,6 @@
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">↑</button>
 </body>
 </html>

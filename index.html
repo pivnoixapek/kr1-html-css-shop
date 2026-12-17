@@ -11,9 +11,6 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">
-  ↑
-</button>
 <body>
   
   <header>
@@ -27,6 +24,7 @@
           <li><a href="contacts.html">Контакты</a></li>
           <li><a href="index.html#advantages">Преимущества</a></li>
           <li><a href="index.html#popular">Популярные товары</a></li>
+          <li><a href="index.html#reviews">Отзывы</a></li>
           <li><a href="index.html#contacts">Обратная связь</a></li>
         </ul>
       </nav>
@@ -66,32 +64,41 @@
       <h2>Популярные товары</h2>
 
       <div class="products-grid">
-        <article class="product-card">
-          <h3>Товар 1</h3>
-          <p>Краткое описание учебного товара.</p>
-          <p>Цена: 990 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Товар 1">
-            Заказать
-          </button>
-        </article>
+          <article class="product-card" data-category="popular" data-price="990">
+            <img class="product-card__image" src="images/products/mouse.webp" alt="Беспроводная мышь" width="512" height="512" loading="lazy">
+            <h3 class="product-card__title">Беспроводная мышь</h3>
+            <p class="product-card__description">Компактная мышь для работы и учёбы.</p>
+            <p class="product-card__rating"><span class="rating-stars rating-stars--half" aria-hidden="true">★★★★★</span> <strong>4,5/5</strong> <span>(2 отзыва)</span></p>
+            <p class="product-card__price">Цена: 990 руб.</p>
+            <div class="product-card__actions">
+              <a class="button button--secondary" href="product.html?product=mouse">Подробнее</a>
+              <button class="button button--primary product-card__button" type="button" data-product="Беспроводная мышь">Заказать</button>
+            </div>
+          </article>
 
-        <article class="product-card">
-          <h3>Товар 2</h3>
-          <p>Краткое описание учебного товара.</p>
-          <p>Цена: 1490 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Товар 2">
-            Заказать
-          </button>
-        </article>
+          <article class="product-card" data-category="new" data-price="1490">
+            <img class="product-card__image" src="images/products/earbuds.webp" alt="Беспроводные наушники TWS" width="512" height="512" loading="lazy">
+            <h3 class="product-card__title">Беспроводные наушники TWS</h3>
+            <p class="product-card__description">Лёгкие наушники с зарядным кейсом.</p>
+            <p class="product-card__rating"><span class="rating-stars rating-stars--half" aria-hidden="true">★★★★★</span> <strong>4,5/5</strong> <span>(2 отзыва)</span></p>
+            <p class="product-card__price">Цена: 1490 руб.</p>
+            <div class="product-card__actions">
+              <a class="button button--secondary" href="product.html?product=earbuds">Подробнее</a>
+              <button class="button button--primary product-card__button" type="button" data-product="Беспроводные наушники TWS">Заказать</button>
+            </div>
+          </article>
 
-        <article class="product-card">
-          <h3>Товар 3</h3>
-          <p>Краткое описание учебного товара.</p>
-          <p>Цена: 1990 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Товар 3">
-            Заказать
-          </button>
-        </article>
+          <article class="product-card" data-category="popular" data-price="1990">
+            <img class="product-card__image" src="images/products/speaker.webp" alt="Портативная колонка" width="512" height="512" loading="lazy">
+            <h3 class="product-card__title">Портативная колонка</h3>
+            <p class="product-card__description">Компактная Bluetooth-колонка.</p>
+            <p class="product-card__rating"><span class="rating-stars" aria-hidden="true">★★★★★</span> <strong>5,0/5</strong> <span>(2 отзыва)</span></p>
+            <p class="product-card__price">Цена: 1990 руб.</p>
+            <div class="product-card__actions">
+              <a class="button button--secondary" href="product.html?product=speaker">Подробнее</a>
+              <button class="button button--primary product-card__button" type="button" data-product="Портативная колонка">Заказать</button>
+            </div>
+          </article>
       </div>
     </section>
     <aside class="aside-info">
@@ -102,6 +109,30 @@
         БЭМ-структура и адаптивная версия сайта.
       </p>
     </aside>
+    <section class="section reviews" id="reviews">
+      <h2>Отзывы покупателей</h2>
+      <p class="reviews__note">Примеры отзывов для учебного магазина.</p>
+      <div class="reviews__grid">
+        <article class="review-card">
+          <h3 class="review-card__author">Анна Смирнова</h3>
+          <p class="review-card__product">Беспроводная мышь</p>
+          <p class="review-card__rating"><span class="rating-stars" aria-hidden="true">★★★★★</span> <strong>5/5</strong></p>
+          <p class="review-card__text">Удобно лежит в руке, курсор двигается плавно.</p>
+        </article>
+        <article class="review-card">
+          <h3 class="review-card__author">Мария Кузнецова</h3>
+          <p class="review-card__product">Беспроводные наушники TWS</p>
+          <p class="review-card__rating"><span class="rating-stars" aria-hidden="true">★★★★★</span> <strong>5/5</strong></p>
+          <p class="review-card__text">Удобный кейс, звук понравился.</p>
+        </article>
+        <article class="review-card">
+          <h3 class="review-card__author">Алексей Орлов</h3>
+          <p class="review-card__product">Портативная колонка</p>
+          <p class="review-card__rating"><span class="rating-stars" aria-hidden="true">★★★★★</span> <strong>5/5</strong></p>
+          <p class="review-card__text">Громкости хватает для комнаты.</p>
+        </article>
+      </div>
+    </section>
     <section class="faq section" id="faq">
     <h2>Часто задаваемые вопросы</h2>
 
@@ -155,6 +186,7 @@
 
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
       <input id="selected-product" name="selected-product" type="hidden">
+      <p id="selected-product-label"></p>
 
       <div class="form-field">
         <label for="order-name">Имя</label>
@@ -248,8 +280,6 @@
   <p class="success-message" id="success-message" hidden>
   Форма успешно отправлена!
   </p>
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">
-  ↑
-  </button>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Вернуться наверх">↑</button>
 </body>
 </html>
